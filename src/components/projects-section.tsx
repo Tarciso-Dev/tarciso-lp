@@ -94,11 +94,7 @@ export function ProjectsSection() {
               {copy.ctaLabels.viewSite}
               <span className="sr-only"> {copy.ctaLabels.external}</span>
             </a>
-          ) : (
-            <p className="mt-auto text-sm font-medium text-primary/90">
-              {copy.projectsSection.linkTodo}
-            </p>
-          )}
+          ) : null}
         </div>
       </article>
     )

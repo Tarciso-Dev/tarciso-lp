@@ -41,7 +41,7 @@ const projects: Project[] = [
   {
     id: "escritorio-virtual",
     kind: "produto",
-    // TODO(tarciso): URL pública do escritório virtual — aguardando link confirmado.
+    // Sem URL pública confirmada: card sem link.
     url: undefined,
     featured: true,
     image: "/cases/escritorio-virtual.webp",
@@ -164,7 +164,6 @@ type Copy = {
     intro: string
     gamesNote: string
     featuredLabel: string
-    linkTodo: string
   }
   projectCopy: Record<
     string,
@@ -279,7 +278,6 @@ const copyPt: Copy = {
     gamesNote:
       "Também exploro jogos em Godot (Cepas Selvagens e Pacto) como projetos paralelos.",
     featuredLabel: "Destaque",
-    linkTodo: "Link ao vivo: TODO — URL a confirmar",
   },
   projectCopy: {
     "escritorio-virtual": {
@@ -558,7 +556,6 @@ const copyEn: Copy = {
     gamesNote:
       "I also explore games in Godot (Cepas Selvagens and Pacto) as side projects.",
     featuredLabel: "Featured",
-    linkTodo: "Live link: TODO — URL to confirm",
   },
   projectCopy: {
     "escritorio-virtual": {

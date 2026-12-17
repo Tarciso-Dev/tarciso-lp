@@ -9,7 +9,7 @@ import { privacyPolicy } from "@/lib/privacy-policy"
 
 import "./index.css"
 
-function PrivacyApp() {
+export function PrivacyApp() {
   useEffect(() => {
     document.title = `${privacyPolicy.title} | Tarciso Dev`
 
