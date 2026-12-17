@@ -1,6 +1,5 @@
 import { lazy, Suspense } from "react"
 
-import { ChatwootWidget } from "@/components/chatwoot-widget"
 import { Hero } from "@/components/hero"
 import { LangToggle } from "@/components/lang-toggle"
 import { Logo } from "@/components/logo"
@@ -48,7 +47,6 @@ function App() {
 
   return (
     <div className="grain min-h-svh">
-      <ChatwootWidget />
       <SeoHead />
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 lg:px-6">
         <a

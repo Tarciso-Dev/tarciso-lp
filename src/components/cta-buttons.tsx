@@ -1,4 +1,4 @@
-import { CalendarDays, Mail, MessageCircle, Phone } from "lucide-react"
+import { Mail, MessageCircle, Phone } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { useLocale } from "@/lib/locale"
@@ -53,51 +53,37 @@ export function CtaButtons({
         {labels.whatsapp}
         <span className="sr-only"> {labels.external}</span>
       </a>
-      <div
-        className={cn(
-          "flex flex-col gap-2",
-          stacked ? "w-full" : "sm:flex-row sm:flex-wrap"
-        )}
-      >
-        <a
-          href={site.contact.scheduleUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+      {showPhoneEmail ? (
+        <div
           className={cn(
-            buttonVariants({ variant: "outline", size: btnSize }),
-            "min-h-11",
-            stacked && "w-full"
+            "flex flex-col gap-2",
+            stacked ? "w-full" : "sm:flex-row sm:flex-wrap"
           )}
         >
-          <CalendarDays data-icon="inline-start" aria-hidden />
-          {labels.schedule}
-          <span className="sr-only"> {labels.external}</span>
-        </a>
-        {showPhoneEmail ? (
-          <>
-            <a
-              href={`tel:${site.contact.phone}`}
-              className={cn(
-                buttonVariants({ variant: "outline", size: btnSize }),
-                "min-h-11"
-              )}
-            >
-              <Phone data-icon="inline-start" aria-hidden />
-              {labels.phone}
-            </a>
-            <a
-              href={`mailto:${site.contact.email}`}
-              className={cn(
-                buttonVariants({ variant: "outline", size: btnSize }),
-                "min-h-11"
-              )}
-            >
-              <Mail data-icon="inline-start" aria-hidden />
-              {labels.email}
-            </a>
-          </>
-        ) : null}
-      </div>
+          <a
+            href={`tel:${site.contact.phone}`}
+            className={cn(
+              buttonVariants({ variant: "outline", size: btnSize }),
+              "min-h-11",
+              stacked && "w-full"
+            )}
+          >
+            <Phone data-icon="inline-start" aria-hidden />
+            {labels.phone}
+          </a>
+          <a
+            href={`mailto:${site.contact.email}`}
+            className={cn(
+              buttonVariants({ variant: "outline", size: btnSize }),
+              "min-h-11",
+              stacked && "w-full"
+            )}
+          >
+            <Mail data-icon="inline-start" aria-hidden />
+            {labels.email}
+          </a>
+        </div>
+      ) : null}
     </div>
   )
 }
