@@ -151,7 +151,6 @@ type Copy = {
     contact: string
     cv: string
     whatsapp: string
-    schedule: string
     phone: string
     email: string
     viewSite: string
@@ -256,8 +255,7 @@ const copyPt: Copy = {
     github: "GitHub",
     contact: "Contato",
     cv: "Baixar CV",
-    whatsapp: "WhatsApp",
-    schedule: "Agendar conversa",
+    whatsapp: "Falar no WhatsApp",
     phone: "Ligar",
     email: "E-mail",
     viewSite: "Ver site",
@@ -491,7 +489,7 @@ const copyPt: Copy = {
   cta: {
     title: "Vamos conversar?",
     description:
-      "Recrutadores: LinkedIn é o caminho mais rápido. Para projetos freelance, WhatsApp ou agende 30 minutos.",
+      "Recrutadores: LinkedIn é o caminho mais rápido. Para projetos freelance, fale no WhatsApp.",
   },
   footer: {
     location: "Uberaba - MG · Remoto",
@@ -534,8 +532,7 @@ const copyEn: Copy = {
     github: "GitHub",
     contact: "Contact",
     cv: "Download CV",
-    whatsapp: "WhatsApp",
-    schedule: "Book a call",
+    whatsapp: "Message on WhatsApp",
     phone: "Call",
     email: "Email",
     viewSite: "View site",
@@ -769,7 +766,7 @@ const copyEn: Copy = {
   cta: {
     title: "Shall we talk?",
     description:
-      "Recruiters: LinkedIn is the fastest path. For freelance projects, WhatsApp or book 30 minutes.",
+      "Recruiters: LinkedIn is the fastest path. For freelance projects, message on WhatsApp.",
   },
   footer: {
     location: "Uberaba - MG · Remote",
@@ -799,6 +796,7 @@ export const site = {
   cvUrl: "/cv-tarciso-junior.pdf",
   whatsapp: {
     number: whatsappNumber,
+    href: `https://wa.me/${whatsappNumber}`,
     defaultMessagePt:
       "Olá, quero saber mais sobre sites e atendimento no WhatsApp.",
     defaultMessageEn:
@@ -807,7 +805,6 @@ export const site = {
   contact: {
     phone: "+5534992345156",
     email: "contato@tarciso.dev",
-    scheduleUrl: "https://calcom.tarciso.dev/agenda/30min",
   },
   social: [
     {

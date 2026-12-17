@@ -154,21 +154,6 @@
   }
 }
 
-/* Chatwoot acima do grain e clicável */
-#cw-bubble-holder,
-#cw-widget-holder,
-.woot-widget-holder,
-.woot--bubble-holder {
-  z-index: 2147483000 !important;
-  pointer-events: auto !important;
-}
-
-#cw-bubble-holder button,
-.woot-widget-bubble {
-  pointer-events: auto !important;
-  cursor: pointer;
-}
-
 /* Grain overlay */
 .grain::before {
   content: "";

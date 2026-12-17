@@ -45,28 +45,10 @@ try {
 
     const page = await browser.newPage()
 
-    await page.setRequestInterception(true)
-    page.on("request", (request) => {
-      const url = request.url()
-      if (url.includes("chatwoot.tarciso.dev")) {
-        request.abort()
-        return
-      }
-      request.continue()
-    })
-
     try {
       await page.goto(url, { waitUntil: "networkidle0", timeout: 60_000 })
       await page.waitForSelector("h1", { timeout: 15_000 })
       await page.evaluate(() => document.fonts?.ready)
-
-      await page.evaluate(() => {
-        document
-          .querySelectorAll(
-            "#cw-widget-holder, #cw-bubble-holder, #chatwoot_live_chat_widget, script[data-chatwoot-sdk]"
-          )
-          .forEach((el) => el.remove())
-      })
 
       const html = await page.content()
       mkdirSync(dirname(route.outFile), { recursive: true })

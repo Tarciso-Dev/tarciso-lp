@@ -1,5 +1,4 @@
 import { Logo } from "@/components/logo"
-import { ChatwootWidget } from "@/components/chatwoot-widget"
 import { Separator } from "@/components/ui/separator"
 import {
   privacyPolicy,
@@ -51,7 +50,6 @@ export function PrivacyPolicyPage() {
 
   return (
     <div className="grain min-h-svh">
-      <ChatwootWidget />
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 lg:px-6">
         <a
           href="/"
