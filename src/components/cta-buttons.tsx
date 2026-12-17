@@ -1,6 +1,7 @@
 import { CalendarDays, Mail, MessageCircle, Phone } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
+import { useLocale } from "@/lib/locale"
 import { site, whatsappHref } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -19,11 +20,16 @@ export function CtaButtons({
   showPhoneEmail = true,
   layout = "inline",
 }: CtaButtonsProps) {
+  const { locale } = useLocale()
+  const copy = site.getCopy(locale)
+  const labels = copy.ctaLabels
   const btnSize = size === "lg" ? "lg" : "default"
   const stacked = layout === "stack"
-  const whatsappLink = whatsappMessage
-    ? whatsappHref(whatsappMessage)
-    : site.whatsapp.href
+  const defaultMessage =
+    locale === "pt"
+      ? site.whatsapp.defaultMessagePt
+      : site.whatsapp.defaultMessageEn
+  const whatsappLink = whatsappHref(whatsappMessage ?? defaultMessage)
 
   return (
     <div
@@ -44,8 +50,8 @@ export function CtaButtons({
         )}
       >
         <MessageCircle data-icon="inline-start" aria-hidden />
-        {site.whatsapp.label}
-        <span className="sr-only"> (abre em nova aba)</span>
+        {labels.whatsapp}
+        <span className="sr-only"> {labels.external}</span>
       </a>
       <div
         className={cn(
@@ -64,8 +70,8 @@ export function CtaButtons({
           )}
         >
           <CalendarDays data-icon="inline-start" aria-hidden />
-          {site.contact.scheduleLabel}
-          <span className="sr-only"> (abre em nova aba)</span>
+          {labels.schedule}
+          <span className="sr-only"> {labels.external}</span>
         </a>
         {showPhoneEmail ? (
           <>
@@ -77,7 +83,7 @@ export function CtaButtons({
               )}
             >
               <Phone data-icon="inline-start" aria-hidden />
-              {site.contact.phoneLabel}
+              {labels.phone}
             </a>
             <a
               href={`mailto:${site.contact.email}`}
@@ -87,7 +93,7 @@ export function CtaButtons({
               )}
             >
               <Mail data-icon="inline-start" aria-hidden />
-              {site.contact.emailLabel}
+              {labels.email}
             </a>
           </>
         ) : null}

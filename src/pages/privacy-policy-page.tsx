@@ -116,7 +116,7 @@ export function PrivacyPolicyPage() {
       <footer className="border-t border-border pb-10 pt-6">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 text-muted-foreground lg:px-6 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {site.name}. {site.footer.location}.
+            © {year} {site.name}. Uberaba - MG.
           </p>
           <a
             href={`mailto:${site.contact.email}`}

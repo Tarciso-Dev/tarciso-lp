@@ -1,13 +1,17 @@
+import type { Locale } from "./locale-types"
 import { site } from "./site"
 
 export const canonicalUrl = "https://tarciso.dev/"
 
-export const seoImage = {
-  url: `${site.siteUrl}/og-image.png`,
-  width: 1200,
-  height: 630,
-  alt: `${site.name} — sites e atendimento no WhatsApp para o comércio em Uberaba-MG`,
-} as const
+export function getSeoImage(locale: Locale) {
+  const copy = site.getCopy(locale)
+  return {
+    url: `${site.siteUrl}/og-image.png`,
+    width: 1200,
+    height: 630,
+    alt: `${site.name} — ${copy.tagline}`,
+  } as const
+}
 
 function escapeHtml(value: string) {
   return value
@@ -16,65 +20,86 @@ function escapeHtml(value: string) {
     .replaceAll("<", "&lt;")
 }
 
-export const seo = {
-  title: site.title,
-  description: site.description,
-  url: canonicalUrl,
-  locale: "pt_BR",
-  image: seoImage,
-  jsonLd: {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": `${site.siteUrl}/#person`,
-        name: site.name,
-        url: site.siteUrl,
-        email: site.contact.email,
-        telephone: site.contact.phone,
-        image: seoImage.url,
-        jobTitle: "Desenvolvedor web",
-        description: site.description,
-        sameAs: site.social.map((item) => item.href),
-      },
-      {
-        "@type": "ProfessionalService",
-        "@id": `${site.siteUrl}/#service`,
-        name: site.name,
-        url: site.siteUrl,
-        description: site.description,
-        telephone: site.contact.phone,
-        email: site.contact.email,
-        image: seoImage.url,
-        logo: seoImage.url,
-        sameAs: site.social.map((item) => item.href),
-        areaServed: {
-          "@type": "City",
-          name: "Uberaba",
-          containedInPlace: {
-            "@type": "State",
-            name: "Minas Gerais",
-          },
+export function getSeo(locale: Locale = "pt") {
+  const copy = site.getCopy(locale)
+  const seoImage = getSeoImage(locale)
+  const sameAs = site.social.map((item) => item.href)
+
+  return {
+    title: copy.title,
+    description: copy.description,
+    url: canonicalUrl,
+    locale: locale === "pt" ? "pt_BR" : "en_US",
+    image: seoImage,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": `${site.siteUrl}/#person`,
+          name: site.name,
+          url: site.siteUrl,
+          email: site.contact.email,
+          telephone: site.contact.phone,
+          image: seoImage.url,
+          jobTitle: copy.seoJobTitle,
+          description: copy.description,
+          sameAs,
+          knowsAbout: [
+            "Node.js",
+            "NestJS",
+            "TypeScript",
+            "PostgreSQL",
+            "Docker",
+            "CI/CD",
+          ],
         },
-        provider: { "@id": `${site.siteUrl}/#person` },
-        serviceType: [
-          "Sites para comércio local",
-          "Atendimento no WhatsApp",
-          "Presença digital",
-        ],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Ofertas",
-          itemListElement: site.offers.map((offer) => ({
-            "@type": "Offer",
-            name: offer.title,
-            description: `${offer.summary} Resultados possíveis: ${offer.results.join("; ")}.`,
-          })),
+        {
+          "@type": "WebSite",
+          "@id": `${site.siteUrl}/#website`,
+          url: site.siteUrl,
+          name: site.name,
+          description: copy.description,
+          inLanguage: locale === "pt" ? "pt-BR" : "en",
+          publisher: { "@id": `${site.siteUrl}/#person` },
         },
-      },
-    ],
-  },
-} as const
+        {
+          "@type": "ProfessionalService",
+          "@id": `${site.siteUrl}/#service`,
+          name: site.name,
+          url: site.siteUrl,
+          description: copy.description,
+          telephone: site.contact.phone,
+          email: site.contact.email,
+          image: seoImage.url,
+          logo: seoImage.url,
+          sameAs,
+          areaServed: [
+            {
+              "@type": "City",
+              name: "Uberaba",
+              containedInPlace: {
+                "@type": "State",
+                name: "Minas Gerais",
+              },
+            },
+            {
+              "@type": "Country",
+              name: "Brazil",
+            },
+          ],
+          provider: { "@id": `${site.siteUrl}/#person` },
+          serviceType: copy.seoServiceTypes,
+        },
+      ],
+    },
+  }
+}
+
+/** Static SEO injected at build time (default PT). */
+export const seo = getSeo("pt")
+
+export const seoImage = getSeoImage("pt")
 
 export const seoHeadHtml = `<!-- seo:generated -->
     <title>${escapeHtml(seo.title)}</title>
@@ -82,6 +107,7 @@ export const seoHeadHtml = `<!-- seo:generated -->
     <link rel="canonical" href="${canonicalUrl}" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="${seo.locale}" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:title" content="${escapeHtml(seo.title)}" />
     <meta property="og:description" content="${escapeHtml(seo.description)}" />

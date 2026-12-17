@@ -1,55 +1,36 @@
-import { Badge } from "@/components/ui/badge"
+import { RecruiterCtas } from "@/components/recruiter-ctas"
+import { SocialLinks } from "@/components/social-links"
+import { useLocale } from "@/lib/locale"
 import { site } from "@/lib/site"
 
-import { CtaButtons } from "./cta-buttons"
-import { SocialLinks } from "./social-links"
-import { StatusTicker } from "./status-ticker"
-
 export function Hero() {
+  const { locale } = useLocale()
+  const copy = site.getCopy(locale)
+
   return (
     <section
       id="inicio"
-      className="relative border-b border-border pb-16 pt-10 md:pb-24 md:pt-16"
+      className="relative overflow-hidden border-b border-border pb-16 pt-10 md:pb-24 md:pt-16"
     >
-      <div className="mx-auto max-w-6xl px-4 lg:px-6">
-        <Badge variant="outline" className="reveal reveal-1 section-label mb-4 w-fit">
-          {site.hero.badge}
-        </Badge>
-        <h1 className="reveal reveal-2 display-title display-title-hero mb-6 md:mb-8">
-          {site.hero.headline}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,oklch(0.35_0.06_75_/_0.35),transparent_55%),radial-gradient(ellipse_at_bottom_left,oklch(0.22_0.03_50_/_0.5),transparent_50%)]"
+      />
+      <div className="relative mx-auto max-w-6xl px-4 lg:px-6">
+        <p className="reveal reveal-1 section-label mb-5">{copy.hero.badge}</p>
+        <p className="reveal reveal-2 brand-mark mb-4 text-primary">
+          {copy.hero.brand}
+        </p>
+        <h1 className="reveal reveal-3 display-title display-title-hero mb-6 max-w-4xl md:mb-8">
+          {copy.hero.headline}
         </h1>
-
-        <div className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-start md:gap-12">
-          <div className="flex flex-col gap-6">
-            <p className="readable reveal reveal-3 text-muted-foreground">
-              {site.hero.subheadline}
-            </p>
-            <div className="reveal reveal-4">
-              <CtaButtons />
-            </div>
-            <div className="reveal reveal-5 flex flex-col gap-3">
-              <p className="text-muted-foreground">
-                {site.name} ·{" "}
-                <a
-                  href={site.siteUrl}
-                  className="rounded-sm text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  tarciso.dev
-                  <span className="sr-only"> (abre em nova aba)</span>
-                </a>
-              </p>
-              <SocialLinks className="-ml-1" />
-            </div>
-          </div>
-          <div className="reveal reveal-3 relative w-full md:max-w-md md:justify-self-end">
-            <div
-              aria-hidden
-              className="absolute -left-3 top-0 hidden h-full w-px bg-primary/40 md:block"
-            />
-            <StatusTicker />
-          </div>
+        <p className="readable reveal reveal-4 mb-8 text-muted-foreground md:mb-10">
+          {copy.hero.subheadline}
+        </p>
+        <div className="reveal reveal-5 flex flex-col gap-6">
+          <RecruiterCtas />
+          <p className="max-w-2xl text-muted-foreground">{copy.hero.openTo}</p>
+          <SocialLinks className="-ml-1" />
         </div>
       </div>
     </section>

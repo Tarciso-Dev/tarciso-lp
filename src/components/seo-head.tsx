@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 
-import { seo } from "@/lib/seo"
+import { useLocale } from "@/lib/locale"
+import { getSeo } from "@/lib/seo"
 
 function setMeta(name: string, content: string, property = false) {
   const attr = property ? "property" : "name"
@@ -14,13 +15,17 @@ function setMeta(name: string, content: string, property = false) {
 }
 
 export function SeoHead() {
+  const { locale } = useLocale()
+
   useEffect(() => {
+    const seo = getSeo(locale)
     document.title = seo.title
 
     setMeta("description", seo.description)
     setMeta("og:title", seo.title, true)
     setMeta("og:description", seo.description, true)
     setMeta("og:url", seo.url, true)
+    setMeta("og:locale", seo.locale, true)
     setMeta("og:image", seo.image.url, true)
     setMeta("og:image:width", String(seo.image.width), true)
     setMeta("og:image:height", String(seo.image.height), true)
@@ -43,7 +48,7 @@ export function SeoHead() {
     script.type = "application/ld+json"
     script.textContent = json
     document.head.appendChild(script)
-  }, [])
+  }, [locale])
 
   return null
 }

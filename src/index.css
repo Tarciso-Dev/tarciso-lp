@@ -6,6 +6,7 @@
 :root {
   --radius: 0.5rem;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --text-body-size: 1.125rem; /* 18px */
   --leading-body: 1.6;
   --text-measure: 50rem; /* 800px */
@@ -37,6 +38,7 @@
 
 @theme inline {
   --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,15 +75,15 @@
   }
 
   h1 {
-    @apply font-sans text-4xl font-medium leading-tight tracking-tight md:text-5xl lg:text-6xl;
+    @apply font-display text-4xl font-semibold leading-tight tracking-tight md:text-5xl lg:text-6xl;
   }
 
   h2 {
-    @apply font-sans text-3xl font-medium leading-tight tracking-tight md:text-4xl;
+    @apply font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl;
   }
 
   h3 {
-    @apply font-sans text-2xl font-normal leading-snug tracking-tight md:text-3xl;
+    @apply font-display text-2xl font-medium leading-snug tracking-tight md:text-3xl;
   }
 
   p {
@@ -102,6 +104,19 @@
     @apply text-xs font-medium uppercase tracking-[0.2em] text-primary;
   }
 
+  .brand-mark {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4vw + 1rem, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
   .display-title {
     line-height: 1.12;
     text-wrap: balance;
@@ -109,14 +124,9 @@
 
   .display-title-hero {
     max-width: none;
-    font-size: clamp(1.875rem, 2.8vw + 0.75rem, 3rem);
-    line-height: 1.15;
-  }
-
-  @media (min-width: 768px) {
-    .display-title-hero {
-      white-space: nowrap;
-    }
+    font-size: clamp(1.5rem, 2.2vw + 0.75rem, 2.5rem);
+    font-weight: 600;
+    line-height: 1.2;
   }
 
   .section-heading {
