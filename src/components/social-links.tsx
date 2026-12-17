@@ -1,3 +1,4 @@
+import { useLocale } from "@/lib/locale"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -55,18 +56,22 @@ type SocialLinksProps = {
 }
 
 export function SocialLinks({ className }: SocialLinksProps) {
+  const { locale } = useLocale()
+  const copy = site.getCopy(locale)
+
   return (
-    <nav aria-label="Redes sociais">
+    <nav aria-label={locale === "pt" ? "Redes sociais" : "Social links"}>
       <ul className={cn("flex items-center gap-1", className)}>
         {site.social.map((item) => {
           const Icon = icons[item.id]
+          const label = locale === "pt" ? item.labelPt : item.labelEn
           return (
             <li key={item.id}>
               <a
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${item.label} (abre em nova aba)`}
+                aria-label={`${label} ${copy.ctaLabels.external}`}
                 className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <Icon className="size-[1.125rem]" />

@@ -1,11 +1,15 @@
 import { Separator } from "@/components/ui/separator"
+import { useLocale } from "@/lib/locale"
 import { site } from "@/lib/site"
 
+import { LangToggle } from "./lang-toggle"
 import { Logo } from "./logo"
 import { SocialLinks } from "./social-links"
 
 export function Footer() {
   const year = new Date().getFullYear()
+  const { locale } = useLocale()
+  const copy = site.getCopy(locale)
 
   return (
     <footer className="pb-10 pt-6">
@@ -15,14 +19,15 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <Logo className="h-7 max-w-[9rem] opacity-90" loading="lazy" />
             <p>
-              © {year} {site.name}. {site.footer.location}.
+              © {year} {site.name}. {copy.footer.location}.
             </p>
             <a
               href={site.privacyPolicyUrl}
               className="inline-flex min-h-11 items-center rounded-sm hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             >
-              Política de Privacidade
+              {copy.footer.privacy}
             </a>
+            <LangToggle className="w-fit" />
           </div>
           <div className="flex flex-col gap-4">
             <SocialLinks />
@@ -35,8 +40,8 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {item.label}
-                    <span className="sr-only"> (abre em nova aba)</span>
+                    {locale === "pt" ? item.labelPt : item.labelEn}
+                    <span className="sr-only"> {copy.ctaLabels.external}</span>
                   </a>
                 </li>
               ))}
@@ -48,7 +53,7 @@ export function Footer() {
               rel="noopener noreferrer"
             >
               tarciso.dev
-              <span className="sr-only"> (abre em nova aba)</span>
+              <span className="sr-only"> {copy.ctaLabels.external}</span>
             </a>
           </div>
         </div>
