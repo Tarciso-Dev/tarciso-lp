@@ -24,7 +24,9 @@ export type ProjectKind = keyof (typeof projectKindLabel)["pt"]
 export type Project = {
   id: string
   kind: ProjectKind
+  /** Live URL. Leave undefined when not confirmed yet. */
   url?: string
+  featured?: boolean
   image: string
   imageMobile: string
   imageWidth: number
@@ -36,6 +38,21 @@ export type Project = {
 }
 
 const projects: Project[] = [
+  {
+    id: "escritorio-virtual",
+    kind: "produto",
+    // TODO(tarciso): URL pública do escritório virtual — aguardando link confirmado.
+    url: undefined,
+    featured: true,
+    image: "/cases/escritorio-virtual.webp",
+    imageMobile: "/cases/escritorio-virtual-mobile.webp",
+    imageWidth: 1280,
+    imageHeight: 800,
+    imageMobileWidth: 390,
+    imageMobileHeight: 844,
+    stack: ["LiveKit", "WebRTC", "Audio", "Video", "Screen sharing"],
+    published: true,
+  },
   {
     id: "ts-hair-science",
     kind: "cliente",
@@ -146,6 +163,8 @@ type Copy = {
     title: string
     intro: string
     gamesNote: string
+    featuredLabel: string
+    linkTodo: string
   }
   projectCopy: Record<
     string,
@@ -259,8 +278,15 @@ const copyPt: Copy = {
       "Clientes e produtos próprios. Cada card traz a stack e o link ao vivo, quando houver URL pública.",
     gamesNote:
       "Também exploro jogos em Godot (Cepas Selvagens e Pacto) como projetos paralelos.",
+    featuredLabel: "Destaque",
+    linkTodo: "Link ao vivo: TODO — URL a confirmar",
   },
   projectCopy: {
+    "escritorio-virtual": {
+      title: "Escritório virtual",
+      summary:
+        "Produto próprio ao vivo: escritório virtual com integrações em tempo real via LiveKit — áudio, vídeo e compartilhamento de tela (WebRTC).",
+    },
     "ts-hair-science": {
       title: "TS Hair Science",
       summary:
@@ -384,6 +410,10 @@ const copyPt: Copy = {
       {
         title: "Backend",
         items: ["Node.js", "NestJS", "TypeScript", "Python", "FastAPI", "APIs REST", "WebSockets", "SSE"],
+      },
+      {
+        title: "Tempo real",
+        items: ["LiveKit", "WebRTC", "Áudio", "Vídeo", "Screen sharing"],
       },
       {
         title: "Dados e filas",
@@ -527,8 +557,15 @@ const copyEn: Copy = {
       "Client deliveries and own products. Each card includes the stack and a live link when a public URL exists.",
     gamesNote:
       "I also explore games in Godot (Cepas Selvagens and Pacto) as side projects.",
+    featuredLabel: "Featured",
+    linkTodo: "Live link: TODO — URL to confirm",
   },
   projectCopy: {
+    "escritorio-virtual": {
+      title: "Virtual office",
+      summary:
+        "Own live product: a virtual office with real-time LiveKit integrations — audio, video and screen sharing (WebRTC).",
+    },
     "ts-hair-science": {
       title: "TS Hair Science",
       summary:
@@ -652,6 +689,10 @@ const copyEn: Copy = {
       {
         title: "Backend",
         items: ["Node.js", "NestJS", "TypeScript", "Python", "FastAPI", "REST APIs", "WebSockets", "SSE"],
+      },
+      {
+        title: "Real-time",
+        items: ["LiveKit", "WebRTC", "Audio", "Video", "Screen sharing"],
       },
       {
         title: "Data and queues",
