@@ -9,7 +9,7 @@ export function CtaSection() {
   const copy = site.getCopy(locale)
 
   return (
-    <section id="contato" className="py-16 md:py-24">
+    <section id="contato" className="bg-background/50 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 lg:px-6">
         <div className="cta-panel flex flex-col gap-8 p-8 md:p-12">
           <div className="readable readable-stack">

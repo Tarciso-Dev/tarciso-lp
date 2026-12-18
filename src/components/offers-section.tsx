@@ -11,7 +11,7 @@ export function OffersSection() {
     <section
       id="ofertas"
       aria-labelledby="ofertas-title"
-      className="border-y border-border bg-card/30 py-16 md:py-24"
+      className="border-y border-border bg-card/55 py-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 lg:px-6">
         <div className="section-heading readable-stack mb-10 md:mb-14">

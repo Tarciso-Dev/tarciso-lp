@@ -12,7 +12,7 @@ export function Footer() {
   const copy = site.getCopy(locale)
 
   return (
-    <footer className="pb-10 pt-6">
+    <footer className="bg-background/75 pb-10 pt-6 backdrop-blur-sm">
       <div className="mx-auto max-w-6xl px-4 lg:px-6">
         <Separator className="mb-8" />
         <div className="flex flex-col gap-6 text-muted-foreground sm:flex-row sm:items-start sm:justify-between">

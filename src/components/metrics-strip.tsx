@@ -8,7 +8,7 @@ export function MetricsStrip() {
   return (
     <section
       aria-label={locale === "pt" ? "Métricas" : "Metrics"}
-      className="border-b border-border bg-gradient-to-r from-primary/[0.06] via-card/40 to-highlight/[0.07]"
+      className="border-b border-border bg-gradient-to-r from-primary/[0.08] via-background/70 to-highlight/[0.09]"
     >
       <div className="mx-auto max-w-6xl px-4 py-8 lg:px-6">
         <ul className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">

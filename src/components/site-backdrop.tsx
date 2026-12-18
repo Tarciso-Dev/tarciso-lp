@@ -11,20 +11,20 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches
 }
 
-function HeroFallback() {
+function SiteFallback() {
   return (
     <div
       aria-hidden
-      className="hero-backdrop-fallback pointer-events-none absolute inset-0"
+      className="site-backdrop-fallback pointer-events-none absolute inset-0"
     />
   )
 }
 
 /**
- * Camada visual do hero: CSS fallback sempre presente; Three.js sob demanda
- * (lazy), respeitando reduced-motion e indisponibilidade de WebGL.
+ * Fundo visual do site inteiro: CSS fallback sempre presente; Three.js sob
+ * demanda (lazy), respeitando reduced-motion e indisponibilidade de WebGL.
  */
-export function HeroBackdrop() {
+export function SiteBackdrop() {
   const [webglUnavailable, setWebglUnavailable] = useState(false)
   const reducedMotion = prefersReducedMotion()
   const useFallback = reducedMotion || webglUnavailable
@@ -34,15 +34,25 @@ export function HeroBackdrop() {
   }, [])
 
   if (useFallback) {
-    return <HeroFallback />
+    return (
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      >
+        <SiteFallback />
+      </div>
+    )
   }
 
   return (
-    <>
-      <HeroFallback />
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+    >
+      <SiteFallback />
       <Suspense fallback={null}>
         <HeroNetworkScene onUnavailable={handleUnavailable} />
       </Suspense>
-    </>
+    </div>
   )
 }
