@@ -21,9 +21,11 @@ import {
   siRabbitmq,
   siReact,
   siRedis,
+  siBiome,
   siResend,
   siSentry,
   siSocketdotio,
+  siSupabase,
   siSwagger,
   siTailwindcss,
   siTraefikproxy,
@@ -144,6 +146,8 @@ const BY_KEY: Record<string, TechIcon> = {
   pino: fromSimple(siPino),
   sentry: fromSimple(siSentry),
   resend: fromSimple(siResend),
+  supabase: fromSimple(siSupabase),
+  biome: fromSimple(siBiome),
 }
 
 /**

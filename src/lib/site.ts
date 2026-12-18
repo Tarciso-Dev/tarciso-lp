@@ -116,13 +116,21 @@ const projects: Project[] = [
     id: "qr-saas",
     kind: "produto",
     url: "https://qr.tarciso.dev",
+    featured: true,
     image: "/cases/qr-saas.webp",
     imageMobile: "/cases/qr-saas-mobile.webp",
     imageWidth: 1280,
     imageHeight: 800,
     imageMobileWidth: 390,
     imageMobileHeight: 844,
-    stack: ["NestJS", "Angular", "Redis", "Docker Swarm", "Traefik"],
+    stack: [
+      "NestJS",
+      "Prisma",
+      "Angular",
+      "Supabase",
+      "Docker Swarm",
+      "Traefik",
+    ],
     published: true,
   },
   {
@@ -331,9 +339,14 @@ const copyPt: Copy = {
       ],
     },
     "qr-saas": {
-      title: "QR SaaS",
+      title: "Muda QR",
       summary:
-        "QR codes dinâmicos com painel, API e serviço de redirecionamento.",
+        "SaaS próprio de QR Codes dinâmicos em produção: painel em painel.tarciso.dev e redirect curto em qr.tarciso.dev — atualiza o destino sem reimprimir o QR físico. Monorepo NestJS 11 + Prisma/PostgreSQL e Angular 19 + Tailwind.",
+      highlights: [
+        "Auth e banco no Supabase self-hosted (GoTrue/JWT); Helmet e rate limiting (@nestjs/throttler); e-mails com Nodemailer; Sentry no backend e no frontend.",
+        "Painel com personalização visual (qr-code-styling), Biome e testes E2E com Playwright.",
+        "Docker Swarm + Traefik/Let's Encrypt (DNS Cloudflare); GitHub Actions → GHCR, self-hosted runner, migrações Prisma, health checks (API e redirect 302) e rollback por tag.",
+      ],
     },
     eco: {
       title: "Eco",
@@ -361,7 +374,7 @@ const copyPt: Copy = {
       period: "Nov/2026 — atual",
       location: "Uberaba, MG · Remoto",
       bullets: [
-        "Projeto próprio: desenho, construo e opero 3 produtos SaaS (plataforma Seja Engajado, Eco e QR SaaS).",
+        "Projeto próprio: desenho, construo e opero 3 produtos SaaS (plataforma Seja Engajado, Eco e Muda QR).",
         "Monorepo em produção: NestJS + Prisma/PostgreSQL, Angular com SSR, GoTrue (JWT + MFA), Zod, Pino e Sentry.",
         "Integrações reais: Asaas, Melhor Envio, Google Places, Resend, Cloudflare R2 e Healthchecks.",
         "CI/CD no GitHub Actions com imagens no GHCR, deploy no Docker Swarm, health gate, smoke test e rollback automático.",
@@ -488,7 +501,15 @@ const copyPt: Copy = {
       },
       {
         title: "Dados e filas",
-        items: ["PostgreSQL", "MongoDB", "Prisma", "Redis", "RabbitMQ", "BullMQ"],
+        items: [
+          "PostgreSQL",
+          "MongoDB",
+          "Prisma",
+          "Supabase",
+          "Redis",
+          "RabbitMQ",
+          "BullMQ",
+        ],
       },
       {
         title: "DevOps",
@@ -508,7 +529,7 @@ const copyPt: Copy = {
       },
       {
         title: "Frontend",
-        items: ["Angular", "React", "Next.js", "Tailwind CSS"],
+        items: ["Angular", "React", "Next.js", "Tailwind CSS", "Playwright", "Biome"],
       },
       {
         title: "Integrações",
@@ -681,9 +702,14 @@ const copyEn: Copy = {
       ],
     },
     "qr-saas": {
-      title: "QR SaaS",
+      title: "Muda QR",
       summary:
-        "Dynamic QR codes with dashboard, API and redirect service.",
+        "Own dynamic QR Code SaaS in production: admin panel at painel.tarciso.dev and short redirect at qr.tarciso.dev — update the destination without reprinting the physical QR. Monorepo NestJS 11 + Prisma/PostgreSQL and Angular 19 + Tailwind.",
+      highlights: [
+        "Auth and database on self-hosted Supabase (GoTrue/JWT); Helmet and rate limiting (@nestjs/throttler); transactional email via Nodemailer; Sentry on backend and frontend.",
+        "Panel with visual QR customization (qr-code-styling), Biome linting and Playwright E2E tests.",
+        "Docker Swarm + Traefik/Let's Encrypt (Cloudflare DNS); GitHub Actions → GHCR, self-hosted runner, automated Prisma migrations, health checks (API and 302 redirect) and rollback by image tag.",
+      ],
     },
     eco: {
       title: "Eco",
@@ -711,7 +737,7 @@ const copyEn: Copy = {
       period: "Nov/2026 — present",
       location: "Uberaba, MG · Remote",
       bullets: [
-        "Own venture: I design, build and operate 3 SaaS products (Seja Engajado platform, Eco and QR SaaS).",
+        "Own venture: I design, build and operate 3 SaaS products (Seja Engajado platform, Eco and Muda QR).",
         "Production monorepo: NestJS + Prisma/PostgreSQL, Angular with SSR, GoTrue (JWT + MFA), Zod, Pino and Sentry.",
         "Real integrations: Asaas, Melhor Envio, Google Places, Resend, Cloudflare R2 and Healthchecks.",
         "GitHub Actions CI/CD with GHCR images, Docker Swarm deploy, health gates, smoke tests and automatic rollback.",
@@ -838,7 +864,15 @@ const copyEn: Copy = {
       },
       {
         title: "Data and queues",
-        items: ["PostgreSQL", "MongoDB", "Prisma", "Redis", "RabbitMQ", "BullMQ"],
+        items: [
+          "PostgreSQL",
+          "MongoDB",
+          "Prisma",
+          "Supabase",
+          "Redis",
+          "RabbitMQ",
+          "BullMQ",
+        ],
       },
       {
         title: "DevOps",
@@ -858,7 +892,7 @@ const copyEn: Copy = {
       },
       {
         title: "Frontend",
-        items: ["Angular", "React", "Next.js", "Tailwind CSS"],
+        items: ["Angular", "React", "Next.js", "Tailwind CSS", "Playwright", "Biome"],
       },
       {
         title: "Integrations",
