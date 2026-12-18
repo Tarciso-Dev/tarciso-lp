@@ -41,8 +41,7 @@ const projects: Project[] = [
   {
     id: "escritorio-virtual",
     kind: "produto",
-    // Sem URL pública confirmada: card sem link.
-    url: undefined,
+    url: "https://escritorio.tarciso.dev/",
     featured: true,
     image: "/cases/escritorio-virtual.webp",
     imageMobile: "/cases/escritorio-virtual-mobile.webp",
@@ -50,7 +49,16 @@ const projects: Project[] = [
     imageHeight: 800,
     imageMobileWidth: 390,
     imageMobileHeight: 844,
-    stack: ["LiveKit", "WebRTC", "Audio", "Video", "Screen sharing"],
+    stack: [
+      "React",
+      "Three.js",
+      "Vite",
+      "LiveKit",
+      "Colyseus",
+      "Express",
+      "Supabase",
+      "Blender",
+    ],
     published: true,
   },
   {
@@ -309,9 +317,14 @@ const copyPt: Copy = {
   },
   projectCopy: {
     "escritorio-virtual": {
-      title: "Escritório virtual",
+      title: "Escritório Virtual",
       summary:
-        "Produto próprio ao vivo: escritório virtual com integrações em tempo real via LiveKit — áudio, vídeo e compartilhamento de tela (WebRTC).",
+        "Escritório virtual 3D interativo no navegador para equipes, com movimentação em tempo real e comunicação por proximidade (voz, vídeo e compartilhamento de tela). Monorepo pnpm (apps/web, apps/server) com React 19 + React Three Fiber/Three.js e Colyseus + Express 5.",
+      highlights: [
+        "Frontend: React 19 + TypeScript + Vite + React Three Fiber (drei, postprocessing) + Three.js; Zustand, React Router, LiveKit Client + MediaPipe Vision, Colyseus SDK; cenas no Blender; Vitest e Playwright.",
+        "Backend: servidor multiplayer autoritativo com Colyseus + WebSockets e API HTTP em Node.js + Express 5; JWT com Supabase (incl. Google OAuth); tokens LiveKit; Zod, Helmet, Pino e Sharp.",
+        "Infra: Docker Swarm + Traefik (TLS Let's Encrypt) + Cloudflare DNS; Supabase self-hosted e LiveKit.",
+      ],
     },
     "ts-hair-science": {
       title: "TS Hair Science",
@@ -672,9 +685,14 @@ const copyEn: Copy = {
   },
   projectCopy: {
     "escritorio-virtual": {
-      title: "Virtual office",
+      title: "Virtual Office",
       summary:
-        "Own live product: a virtual office with real-time LiveKit integrations — audio, video and screen sharing (WebRTC).",
+        "Interactive 3D virtual office in the browser for teams, with real-time movement and proximity-based communication (voice, video and screen sharing). pnpm monorepo (apps/web, apps/server) with React 19 + React Three Fiber/Three.js and Colyseus + Express 5.",
+      highlights: [
+        "Frontend: React 19 + TypeScript + Vite + React Three Fiber (drei, postprocessing) + Three.js; Zustand, React Router, LiveKit Client + MediaPipe Vision, Colyseus SDK; Blender scenes; Vitest and Playwright.",
+        "Backend: authoritative multiplayer server with Colyseus + WebSockets and HTTP API on Node.js + Express 5; JWT with Supabase (incl. Google OAuth); LiveKit tokens; Zod, Helmet, Pino and Sharp.",
+        "Infra: Docker Swarm + Traefik (Let's Encrypt TLS) + Cloudflare DNS; self-hosted Supabase and LiveKit.",
+      ],
     },
     "ts-hair-science": {
       title: "TS Hair Science",

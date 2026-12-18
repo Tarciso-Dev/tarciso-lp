@@ -92,7 +92,7 @@ export function ProjectsSection() {
                   className={cn(
                     "bg-background/70 px-2 py-1 text-xs",
                     isFeatured &&
-                      (tech === "LiveKit" || tech === "WebRTC") &&
+                      (tech === "LiveKit" || tech === "Three.js") &&
                       "border-primary/40 text-primary"
                   )}
                 />
