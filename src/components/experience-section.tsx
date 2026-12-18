@@ -1,9 +1,11 @@
+import { TechBadge } from "@/components/tech-badge"
 import { useLocale } from "@/lib/locale"
 import { site } from "@/lib/site"
 
 export function ExperienceSection() {
   const { locale } = useLocale()
   const copy = site.getCopy(locale)
+  const ops = copy.opsSection
 
   return (
     <section
@@ -60,6 +62,37 @@ export function ExperienceSection() {
             </li>
           ))}
         </ol>
+
+        <article
+          id="operacao"
+          aria-labelledby="operacao-title"
+          className="service-card mt-12 flex flex-col gap-4 rounded-xl bg-background/55 p-5 ring-1 ring-foreground/10 md:mt-14 md:p-6"
+        >
+          <div className="flex flex-col gap-2">
+            <p className="section-label">{ops.label}</p>
+            <h3 id="operacao-title" className="text-xl md:text-2xl">
+              {ops.title}
+            </h3>
+            <p className="text-muted-foreground">{ops.summary}</p>
+          </div>
+          <ul className="flex flex-col gap-2 text-muted-foreground">
+            {ops.bullets.map((bullet) => (
+              <li key={bullet.slice(0, 48)} className="flex gap-3">
+                <span aria-hidden className="text-primary">
+                  ·
+                </span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+          <ul className="flex flex-wrap gap-2 pt-1" aria-label="Stack">
+            {ops.stack.map((tech) => (
+              <li key={tech} className="min-w-0">
+                <TechBadge label={tech} className="bg-card/70 px-2 py-1 text-xs" />
+              </li>
+            ))}
+          </ul>
+        </article>
       </div>
     </section>
   )

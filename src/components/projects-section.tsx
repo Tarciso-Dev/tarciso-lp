@@ -72,6 +72,18 @@ export function ProjectsSection() {
             {projectCopy.title}
           </h3>
           <p className="text-muted-foreground">{projectCopy.summary}</p>
+          {projectCopy.highlights?.length ? (
+            <ul className="flex flex-col gap-1.5 text-sm text-muted-foreground">
+              {projectCopy.highlights.map((point) => (
+                <li key={point.slice(0, 48)} className="flex gap-2">
+                  <span aria-hidden className="text-primary">
+                    ·
+                  </span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <ul className="flex flex-wrap gap-2" aria-label="Stack">
             {item.stack.map((tech) => (
               <li key={tech} className="min-w-0">

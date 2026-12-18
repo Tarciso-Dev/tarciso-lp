@@ -102,7 +102,14 @@ const projects: Project[] = [
     imageHeight: 800,
     imageMobileWidth: 390,
     imageMobileHeight: 844,
-    stack: ["NestJS", "Prisma", "Angular SSR", "Docker Swarm", "Asaas"],
+    stack: [
+      "NestJS",
+      "Prisma",
+      "Angular SSR",
+      "GoTrue",
+      "Asaas",
+      "Docker Swarm",
+    ],
     published: true,
   },
   {
@@ -128,7 +135,14 @@ const projects: Project[] = [
     imageHeight: 800,
     imageMobileWidth: 390,
     imageMobileHeight: 844,
-    stack: ["NestJS", "Baileys", "BullMQ", "Redis", "Cloudflare R2"],
+    stack: [
+      "NestJS",
+      "Angular",
+      "Baileys",
+      "BullMQ",
+      "OpenAI",
+      "Cloudflare R2",
+    ],
     published: true,
   },
 ]
@@ -169,6 +183,7 @@ type Copy = {
     {
       title: string
       summary: string
+      highlights?: string[]
     }
   >
   experienceSection: {
@@ -186,6 +201,13 @@ type Copy = {
     bullets: string[]
     skills: string[]
   }[]
+  opsSection: {
+    label: string
+    title: string
+    summary: string
+    bullets: string[]
+    stack: string[]
+  }
   stackSection: {
     label: string
     title: string
@@ -301,7 +323,12 @@ const copyPt: Copy = {
     "seja-engajado": {
       title: "Seja Engajado",
       summary:
-        "Plataforma SaaS própria: API NestJS, painel Angular com SSR, cobrança Asaas e deploy com rollback.",
+        "SaaS próprio em monorepo: API NestJS + Prisma/PostgreSQL, Angular com SSR, auth GoTrue (JWT + MFA) e cobrança Asaas — em produção no Docker Swarm com health gate e rollback.",
+      highlights: [
+        "Integrações: Asaas (webhooks idempotentes), Melhor Envio, Google Places, Resend e Cloudflare R2 (URLs assinadas).",
+        "Validação com Zod, logs estruturados com Pino e erros no Sentry; jobs e backups monitorados via Healthchecks.",
+        "CI/CD: GitHub Actions → imagens no GHCR → Swarm com migração, smoke test, janela de observação e rollback automático.",
+      ],
     },
     "qr-saas": {
       title: "QR SaaS",
@@ -311,7 +338,11 @@ const copyPt: Copy = {
     eco: {
       title: "Eco",
       summary:
-        "Painel de atendimento no WhatsApp para pequenos negócios, com filas, mídia e fluxos visuais.",
+        "Plataforma própria de atendimento e automação no WhatsApp: API NestJS + Prisma/PostgreSQL, painel Angular com editor visual de fluxos (ngx-vflow) e worker Baileys dedicado.",
+      highlights: [
+        "Filas e retentativas com BullMQ + Redis; agentes de IA (OpenAI) no fluxo por lead; mídia no Cloudflare R2.",
+        "Deploy automatizado com self-hosted runner na VPS.",
+      ],
     },
   },
   experienceSection: {
@@ -331,11 +362,20 @@ const copyPt: Copy = {
       location: "Uberaba, MG · Remoto",
       bullets: [
         "Projeto próprio: desenho, construo e opero 3 produtos SaaS (plataforma Seja Engajado, Eco e QR SaaS).",
-        "Plataforma em monorepo: NestJS 11 + Prisma/PostgreSQL, Angular com SSR, cobrança Asaas e Docker Swarm com Traefik.",
-        "CI/CD no GitHub Actions com testes, CodeQL, deploy automático no merge, backup pré-migração, health check e rollback.",
+        "Monorepo em produção: NestJS + Prisma/PostgreSQL, Angular com SSR, GoTrue (JWT + MFA), Zod, Pino e Sentry.",
+        "Integrações reais: Asaas, Melhor Envio, Google Places, Resend, Cloudflare R2 e Healthchecks.",
+        "CI/CD no GitHub Actions com imagens no GHCR, deploy no Docker Swarm, health gate, smoke test e rollback automático.",
         "Mais de 250 commits meus no repositório da plataforma.",
       ],
-      skills: ["Node.js", "NestJS", "TypeScript", "Angular", "PostgreSQL", "Docker Swarm", "CI/CD"],
+      skills: [
+        "Node.js",
+        "NestJS",
+        "TypeScript",
+        "Angular",
+        "PostgreSQL",
+        "Docker Swarm",
+        "CI/CD",
+      ],
     },
     {
       id: "freelance",
@@ -400,6 +440,28 @@ const copyPt: Copy = {
       ],
     },
   ],
+  opsSection: {
+    label: "Operação",
+    title: "Gerenciamento na VPS em produção",
+    summary:
+      "Opero stacks SaaS e sites em produção numa VPS Linux — da orquestração ao DNS, com deploys automatizados e rotina de backups.",
+    bullets: [
+      "Docker Swarm com serviços isolados, volumes persistentes e Docker Secrets.",
+      "Roteamento multi-domínio com Traefik e TLS automático via Let's Encrypt; DNS na Cloudflare.",
+      "CI/CD com GitHub Actions e self-hosted runners na VPS; imagens versionadas por commit no GHCR, health checks e rollback.",
+      "PostgreSQL e Redis em produção, storage S3/R2/MinIO, backups automatizados monitorados por Healthchecks e logs estruturados.",
+    ],
+    stack: [
+      "Docker Swarm",
+      "Traefik",
+      "Cloudflare",
+      "GitHub Actions",
+      "GHCR",
+      "PostgreSQL",
+      "Redis",
+      "MinIO",
+    ],
+  },
   stackSection: {
     label: "Stack",
     title: "Ferramentas e práticas",
@@ -407,7 +469,18 @@ const copyPt: Copy = {
     groups: [
       {
         title: "Backend",
-        items: ["Node.js", "NestJS", "TypeScript", "Python", "FastAPI", "APIs REST", "WebSockets", "SSE"],
+        items: [
+          "Node.js",
+          "NestJS",
+          "TypeScript",
+          "Python",
+          "FastAPI",
+          "Zod",
+          "Pino",
+          "APIs REST",
+          "WebSockets",
+          "SSE",
+        ],
       },
       {
         title: "Tempo real",
@@ -419,7 +492,19 @@ const copyPt: Copy = {
       },
       {
         title: "DevOps",
-        items: ["Docker", "Docker Swarm", "Traefik", "Kubernetes", "Helm", "GitHub Actions", "CI/CD", "AWS S3", "Cloudflare R2"],
+        items: [
+          "Docker",
+          "Docker Swarm",
+          "Traefik",
+          "Kubernetes",
+          "Helm",
+          "GitHub Actions",
+          "GHCR",
+          "CI/CD",
+          "AWS S3",
+          "Cloudflare R2",
+          "MinIO",
+        ],
       },
       {
         title: "Frontend",
@@ -427,7 +512,15 @@ const copyPt: Copy = {
       },
       {
         title: "Integrações",
-        items: ["WhatsApp (Baileys)", "OpenAI", "Asaas", "Webhooks"],
+        items: [
+          "WhatsApp (Baileys)",
+          "OpenAI",
+          "Asaas",
+          "GoTrue",
+          "Resend",
+          "Sentry",
+          "Webhooks",
+        ],
       },
     ],
   },
@@ -580,7 +673,12 @@ const copyEn: Copy = {
     "seja-engajado": {
       title: "Seja Engajado",
       summary:
-        "Own SaaS platform: NestJS API, Angular SSR panel, Asaas billing and deploy with rollback.",
+        "Own SaaS monorepo: NestJS API + Prisma/PostgreSQL, Angular with SSR, GoTrue auth (JWT + MFA) and Asaas billing — running on Docker Swarm with health gates and automatic rollback.",
+      highlights: [
+        "Integrations: Asaas (idempotent webhooks), Melhor Envio, Google Places, Resend and Cloudflare R2 (signed URLs).",
+        "Zod validation, structured Pino logs and Sentry; jobs and backups monitored via Healthchecks.",
+        "CI/CD: GitHub Actions → GHCR images → Swarm with migration, smoke tests, observation window and automatic rollback.",
+      ],
     },
     "qr-saas": {
       title: "QR SaaS",
@@ -590,7 +688,11 @@ const copyEn: Copy = {
     eco: {
       title: "Eco",
       summary:
-        "WhatsApp attendance panel for small businesses, with queues, media and visual flows.",
+        "Own WhatsApp attendance and automation platform: NestJS API + Prisma/PostgreSQL, Angular panel with a visual node-based flow editor (ngx-vflow) and a dedicated Baileys worker.",
+      highlights: [
+        "Async jobs and retries with BullMQ + Redis; OpenAI agents in the per-lead flow; media on Cloudflare R2.",
+        "Automated deploy with a self-hosted runner on the VPS.",
+      ],
     },
   },
   experienceSection: {
@@ -610,11 +712,20 @@ const copyEn: Copy = {
       location: "Uberaba, MG · Remote",
       bullets: [
         "Own venture: I design, build and operate 3 SaaS products (Seja Engajado platform, Eco and QR SaaS).",
-        "Monorepo platform: NestJS 11 + Prisma/PostgreSQL, Angular with SSR, Asaas billing and Docker Swarm with Traefik.",
-        "GitHub Actions CI/CD with tests, CodeQL, automatic deploy on merge, pre-migration backup, health checks and rollback.",
+        "Production monorepo: NestJS + Prisma/PostgreSQL, Angular with SSR, GoTrue (JWT + MFA), Zod, Pino and Sentry.",
+        "Real integrations: Asaas, Melhor Envio, Google Places, Resend, Cloudflare R2 and Healthchecks.",
+        "GitHub Actions CI/CD with GHCR images, Docker Swarm deploy, health gates, smoke tests and automatic rollback.",
         "250+ of my commits on the platform repository.",
       ],
-      skills: ["Node.js", "NestJS", "TypeScript", "Angular", "PostgreSQL", "Docker Swarm", "CI/CD"],
+      skills: [
+        "Node.js",
+        "NestJS",
+        "TypeScript",
+        "Angular",
+        "PostgreSQL",
+        "Docker Swarm",
+        "CI/CD",
+      ],
     },
     {
       id: "freelance",
@@ -679,6 +790,28 @@ const copyEn: Copy = {
       ],
     },
   ],
+  opsSection: {
+    label: "Operations",
+    title: "Production VPS management",
+    summary:
+      "I run SaaS stacks and sites in production on a Linux VPS — from orchestration to DNS, with automated deploys and a backup routine.",
+    bullets: [
+      "Docker Swarm with isolated services, persistent volumes and Docker Secrets.",
+      "Multi-domain routing with Traefik and automatic TLS via Let's Encrypt; DNS on Cloudflare.",
+      "CI/CD with GitHub Actions and self-hosted runners on the VPS; commit-versioned GHCR images, health checks and rollback.",
+      "PostgreSQL and Redis in production, S3/R2/MinIO storage, automated backups monitored by Healthchecks and structured logs.",
+    ],
+    stack: [
+      "Docker Swarm",
+      "Traefik",
+      "Cloudflare",
+      "GitHub Actions",
+      "GHCR",
+      "PostgreSQL",
+      "Redis",
+      "MinIO",
+    ],
+  },
   stackSection: {
     label: "Stack",
     title: "Tools and practices",
@@ -686,7 +819,18 @@ const copyEn: Copy = {
     groups: [
       {
         title: "Backend",
-        items: ["Node.js", "NestJS", "TypeScript", "Python", "FastAPI", "REST APIs", "WebSockets", "SSE"],
+        items: [
+          "Node.js",
+          "NestJS",
+          "TypeScript",
+          "Python",
+          "FastAPI",
+          "Zod",
+          "Pino",
+          "REST APIs",
+          "WebSockets",
+          "SSE",
+        ],
       },
       {
         title: "Real-time",
@@ -698,7 +842,19 @@ const copyEn: Copy = {
       },
       {
         title: "DevOps",
-        items: ["Docker", "Docker Swarm", "Traefik", "Kubernetes", "Helm", "GitHub Actions", "CI/CD", "AWS S3", "Cloudflare R2"],
+        items: [
+          "Docker",
+          "Docker Swarm",
+          "Traefik",
+          "Kubernetes",
+          "Helm",
+          "GitHub Actions",
+          "GHCR",
+          "CI/CD",
+          "AWS S3",
+          "Cloudflare R2",
+          "MinIO",
+        ],
       },
       {
         title: "Frontend",
@@ -706,7 +862,15 @@ const copyEn: Copy = {
       },
       {
         title: "Integrations",
-        items: ["WhatsApp (Baileys)", "OpenAI", "Asaas", "Webhooks"],
+        items: [
+          "WhatsApp (Baileys)",
+          "OpenAI",
+          "Asaas",
+          "GoTrue",
+          "Resend",
+          "Sentry",
+          "Webhooks",
+        ],
       },
     ],
   },
