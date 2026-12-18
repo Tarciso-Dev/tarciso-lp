@@ -25,6 +25,8 @@ export default defineConfig({
     },
   },
   build: {
+    // three fica em chunk lazy (~538 kB); o aviso padrão de 500 kB não se aplica
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, "index.html"),
