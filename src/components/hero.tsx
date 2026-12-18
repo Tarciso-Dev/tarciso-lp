@@ -1,3 +1,4 @@
+import { HeroBackdrop } from "@/components/hero-backdrop"
 import { RecruiterCtas } from "@/components/recruiter-ctas"
 import { SocialLinks } from "@/components/social-links"
 import { useLocale } from "@/lib/locale"
@@ -12,9 +13,10 @@ export function Hero() {
       id="inicio"
       className="relative overflow-hidden border-b border-border pb-16 pt-10 md:pb-24 md:pt-16"
     >
+      <HeroBackdrop />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,oklch(0.35_0.06_75_/_0.35),transparent_55%),radial-gradient(ellipse_at_bottom_left,oklch(0.22_0.03_50_/_0.5),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/20 via-background/55 to-background"
       />
       <div className="relative mx-auto max-w-6xl px-4 lg:px-6">
         <p className="reveal reveal-1 section-label mb-5">{copy.hero.badge}</p>

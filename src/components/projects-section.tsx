@@ -3,8 +3,10 @@ import { useLocale } from "@/lib/locale"
 import { cn } from "@/lib/utils"
 
 const kindClass = {
-  cliente: "border-transparent bg-primary text-primary-foreground",
-  produto: "border-transparent bg-secondary text-secondary-foreground",
+  cliente:
+    "border-transparent bg-primary text-primary-foreground shadow-[0_0_16px_-6px_var(--glow-primary)]",
+  produto:
+    "border-highlight/35 bg-highlight/15 text-highlight",
 } as const
 
 export function ProjectsSection() {
@@ -52,7 +54,7 @@ export function ProjectsSection() {
         <div className="flex flex-1 flex-col gap-3 p-4 md:p-5 md:justify-center">
           <div className="flex flex-wrap items-center gap-2">
             {isFeatured ? (
-              <p className="inline-flex w-fit items-center rounded-full border border-primary/40 bg-primary/15 px-2.5 py-1 text-xs font-medium text-primary">
+              <p className="inline-flex w-fit items-center rounded-full border border-primary/45 bg-primary/15 px-2.5 py-1 text-xs font-medium text-primary shadow-[0_0_18px_-8px_var(--glow-primary)]">
                 {copy.projectsSection.featuredLabel}
               </p>
             ) : null}
