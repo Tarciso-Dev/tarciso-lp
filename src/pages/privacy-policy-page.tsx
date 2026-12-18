@@ -49,7 +49,7 @@ export function PrivacyPolicyPage() {
   const year = new Date().getFullYear()
 
   return (
-    <div className="grain min-h-svh">
+    <div className="min-h-svh">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 lg:px-6">
         <a
           href="/"

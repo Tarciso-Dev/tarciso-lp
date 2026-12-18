@@ -6,7 +6,10 @@ export function AboutSection() {
   const copy = site.getCopy(locale)
 
   return (
-    <section id="sobre" className="border-b border-border py-16 md:py-24">
+    <section
+      id="sobre"
+      className="border-b border-border bg-background/60 py-16 md:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 lg:px-6">
         <div className="readable readable-stack mx-auto">
           <p className="section-label">{copy.about.label}</p>

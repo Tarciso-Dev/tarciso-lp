@@ -169,8 +169,8 @@ export type HeroNetworkSceneProps = {
 }
 
 /**
- * Malha 3D leve de nós/conexões (sistemas distribuídos).
- * Cleanup completo no unmount; pausa via IntersectionObserver + visibilitychange.
+ * Malha 3D leve de nós/conexões (sistemas distribuídos) — fundo de viewport.
+ * Cleanup completo no unmount; pausa via visibilitychange (aba oculta).
  */
 export function HeroNetworkScene({ onUnavailable }: HeroNetworkSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -267,7 +267,6 @@ export function HeroNetworkScene({ onUnavailable }: HeroNetworkSceneProps) {
     let height = 0
     let rafId = 0
     let running = false
-    let inView = true
     let pageVisible = document.visibilityState !== "hidden"
     const pointer = { x: 0, y: 0 }
     const smoothed = { x: 0, y: 0 }
@@ -275,8 +274,8 @@ export function HeroNetworkScene({ onUnavailable }: HeroNetworkSceneProps) {
 
     function resize() {
       if (disposed) return
-      const nextWidth = mount.clientWidth || 1
-      const nextHeight = mount.clientHeight || 1
+      const nextWidth = mount.clientWidth || window.innerWidth || 1
+      const nextHeight = mount.clientHeight || window.innerHeight || 1
       if (nextWidth === width && nextHeight === height) return
       width = nextWidth
       height = nextHeight
@@ -303,7 +302,7 @@ export function HeroNetworkScene({ onUnavailable }: HeroNetworkSceneProps) {
     }
 
     function syncLoop() {
-      const shouldRun = inView && pageVisible && !disposed
+      const shouldRun = pageVisible && !disposed
       if (shouldRun && !running) {
         running = true
         rafId = requestAnimationFrame(tick)
@@ -334,16 +333,8 @@ export function HeroNetworkScene({ onUnavailable }: HeroNetworkSceneProps) {
     const resizeObserver = new ResizeObserver(() => resize())
     resizeObserver.observe(mount)
 
-    const intersectionObserver = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry?.isIntersecting ?? false
-        syncLoop()
-      },
-      { threshold: 0.05, rootMargin: "40px" }
-    )
-    intersectionObserver.observe(mount)
-
     window.addEventListener("pointermove", onPointerMove, { passive: true })
+    window.addEventListener("resize", resize, { passive: true })
     document.addEventListener("visibilitychange", onVisibility)
 
     return () => {
@@ -352,8 +343,8 @@ export function HeroNetworkScene({ onUnavailable }: HeroNetworkSceneProps) {
       if (rafId) cancelAnimationFrame(rafId)
 
       resizeObserver.disconnect()
-      intersectionObserver.disconnect()
       window.removeEventListener("pointermove", onPointerMove)
+      window.removeEventListener("resize", resize)
       document.removeEventListener("visibilitychange", onVisibility)
 
       pointsGeometry.dispose()
@@ -371,7 +362,7 @@ export function HeroNetworkScene({ onUnavailable }: HeroNetworkSceneProps) {
     <div
       ref={containerRef}
       aria-hidden
-      className="pointer-events-none absolute inset-0 opacity-70 md:opacity-85"
+      className="pointer-events-none absolute inset-0 opacity-55 md:opacity-70"
     />
   )
 }

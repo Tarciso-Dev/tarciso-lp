@@ -6,6 +6,7 @@ import { Logo } from "@/components/logo"
 import { MetricsStrip } from "@/components/metrics-strip"
 import { MobileNav } from "@/components/mobile-nav"
 import { SeoHead } from "@/components/seo-head"
+import { SiteBackdrop } from "@/components/site-backdrop"
 import { useLocale } from "@/lib/locale"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -46,41 +47,44 @@ function App() {
   const copy = site.getCopy(locale)
 
   return (
-    <div className="grain min-h-svh">
+    <div className="relative min-h-svh">
+      <SiteBackdrop />
       <SeoHead />
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 lg:px-6">
-        <a
-          href="#inicio"
-          className="rounded-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          <Logo variant="light" />
-        </a>
-        <nav
-          aria-label={locale === "pt" ? "Seções da página" : "Page sections"}
-          className="hidden lg:block"
-        >
-          <ul className="flex items-center gap-1">
-            {copy.nav.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className={cn(
-                    navLinkClass,
-                    link.primary && "text-primary hover:underline"
-                  )}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="hidden lg:block">
-          <LangToggle />
+      <header className="relative bg-background/80 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 lg:px-6">
+          <a
+            href="#inicio"
+            className="rounded-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <Logo variant="light" />
+          </a>
+          <nav
+            aria-label={locale === "pt" ? "Seções da página" : "Page sections"}
+            className="hidden lg:block"
+          >
+            <ul className="flex items-center gap-1">
+              {copy.nav.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className={cn(
+                      navLinkClass,
+                      link.primary && "text-primary hover:underline"
+                    )}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="hidden lg:block">
+            <LangToggle />
+          </div>
+          <MobileNav />
         </div>
-        <MobileNav />
       </header>
-      <main>
+      <main className="relative">
         <Hero />
         <MetricsStrip />
         <Suspense fallback={null}>

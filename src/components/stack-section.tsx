@@ -1,3 +1,4 @@
+import { TechBadge } from "@/components/tech-badge"
 import { useLocale } from "@/lib/locale"
 import { site } from "@/lib/site"
 
@@ -6,7 +7,11 @@ export function StackSection() {
   const copy = site.getCopy(locale)
 
   return (
-    <section id="stack" aria-labelledby="stack-title" className="py-16 md:py-24">
+    <section
+      id="stack"
+      aria-labelledby="stack-title"
+      className="border-y border-border bg-background/55 py-16 md:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 lg:px-6">
         <div className="section-heading readable-stack mb-10 md:mb-14">
           <p className="section-label">{copy.stackSection.label}</p>
@@ -22,11 +27,8 @@ export function StackSection() {
               <h3 className="text-lg md:text-xl">{group.title}</h3>
               <ul className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-md border border-border bg-card/50 px-2.5 py-1.5 text-sm text-muted-foreground"
-                  >
-                    {item}
+                  <li key={item} className="min-w-0">
+                    <TechBadge label={item} />
                   </li>
                 ))}
               </ul>

@@ -1,3 +1,4 @@
+import { TechBadge } from "@/components/tech-badge"
 import { projectKindLabel, site } from "@/lib/site"
 import { useLocale } from "@/lib/locale"
 import { cn } from "@/lib/utils"
@@ -73,16 +74,16 @@ export function ProjectsSection() {
           <p className="text-muted-foreground">{projectCopy.summary}</p>
           <ul className="flex flex-wrap gap-2" aria-label="Stack">
             {item.stack.map((tech) => (
-              <li
-                key={tech}
-                className={cn(
-                  "rounded-md border border-border bg-background/60 px-2 py-1 text-xs text-muted-foreground",
-                  isFeatured &&
-                    (tech === "LiveKit" || tech === "WebRTC") &&
-                    "border-primary/40 text-primary"
-                )}
-              >
-                {tech}
+              <li key={tech} className="min-w-0">
+                <TechBadge
+                  label={tech}
+                  className={cn(
+                    "bg-background/70 px-2 py-1 text-xs",
+                    isFeatured &&
+                      (tech === "LiveKit" || tech === "WebRTC") &&
+                      "border-primary/40 text-primary"
+                  )}
+                />
               </li>
             ))}
           </ul>
@@ -103,7 +104,11 @@ export function ProjectsSection() {
   }
 
   return (
-    <section id="projetos" aria-labelledby="projetos-title" className="py-16 md:py-24">
+    <section
+      id="projetos"
+      aria-labelledby="projetos-title"
+      className="bg-background/45 py-16 md:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 lg:px-6">
         <div className="section-heading readable-stack mb-10 md:mb-14">
           <p className="section-label">{copy.projectsSection.label}</p>
