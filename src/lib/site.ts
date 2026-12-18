@@ -264,7 +264,7 @@ const copyPt: Copy = {
   metrics: [
     { value: "10+", label: "anos em desenvolvimento web" },
     { value: "3", label: "produtos SaaS em produção" },
-    { value: "15+", label: "marcas white-label (Chatzz)" },
+    { value: "15+", label: "marcas white-label na AWS (EC2)" },
     { value: "1.000+", label: "commits em projetos reais" },
     { value: "30+", label: "repositórios com contribuições" },
   ],
@@ -382,7 +382,7 @@ const copyPt: Copy = {
       period: "Fev/2024 — Set/2024",
       location: "CLT",
       bullets: [
-        "Primeira experiência como Tech Lead no backend Node.js da Chatzz (AtendeZap), plataforma multicanal white-label.",
+        "Primeira experiência como Tech Lead no backend Node.js de plataforma multicanal white-label, com gerenciamento na AWS usando EC2.",
         "Socket.io, RabbitMQ, Redis, MongoDB, WhatsApp via Baileys, Docker, Kubernetes/Helm e GitHub Actions.",
         "Acompanhei deploys para mais de 15 marcas white-label, com mais de 20 workflows de deploy no repositório.",
       ],
@@ -393,6 +393,8 @@ const copyPt: Copy = {
         "MongoDB",
         "Docker",
         "Kubernetes",
+        "AWS",
+        "EC2",
         "GitHub Actions",
         "Liderança técnica",
       ],
@@ -541,7 +543,7 @@ const copyEn: Copy = {
   metrics: [
     { value: "10+", label: "years in web development" },
     { value: "3", label: "SaaS products in production" },
-    { value: "15+", label: "white-label brands (Chatzz)" },
+    { value: "15+", label: "white-label brands on AWS (EC2)" },
     { value: "1,000+", label: "commits on real projects" },
     { value: "30+", label: "repositories with contributions" },
   ],
@@ -659,7 +661,7 @@ const copyEn: Copy = {
       period: "Feb/2024 — Sep/2024",
       location: "Full-time employee",
       bullets: [
-        "First Tech Lead role on the Node.js backend of Chatzz (AtendeZap), a multichannel white-label platform.",
+        "First Tech Lead role on the Node.js backend of a multichannel white-label platform, managing white-label deployments on AWS using EC2.",
         "Socket.io, RabbitMQ, Redis, MongoDB, WhatsApp via Baileys, Docker, Kubernetes/Helm and GitHub Actions.",
         "Supported deploys for 15+ white-label brands, with 20+ deploy workflows in the repository.",
       ],
@@ -670,6 +672,8 @@ const copyEn: Copy = {
         "MongoDB",
         "Docker",
         "Kubernetes",
+        "AWS",
+        "EC2",
         "GitHub Actions",
         "Technical leadership",
       ],
